@@ -524,6 +524,13 @@ bool ksu_is_fastbootd_requested(void)
 
 bool ksu_is_safe_mode()
 {
+    // Set at module load from the init_boot marker (/ksu_safe_mode) by ksuinit.
+    extern bool ksu_safe_mode;
+    if (ksu_safe_mode) {
+        pr_info("safe mode requested by the boot ramdisk marker\n");
+        return true;
+    }
+
     static bool safe_mode = false;
     if (safe_mode) {
         // don't need to check again, userspace may call multiple times
