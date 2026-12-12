@@ -92,6 +92,11 @@ bool ksu_bundled = false;
 module_param_named(bundled, ksu_bundled, bool, 0);
 #endif
 
+// Set by ksuinit from the init_boot ramdisk marker (`/ksu_safe_mode`), exposed
+// read-only so ksud can take the same path as the volume-key safe mode.
+bool ksu_safe_mode = false;
+module_param_named(safe_mode, ksu_safe_mode, bool, 0444);
+
 int __init kernelsu_init(void)
 {
     int ret;
