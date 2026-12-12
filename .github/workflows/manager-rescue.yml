@@ -1,0 +1,9 @@
+name: manager-rescue
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/build-manager.yml
