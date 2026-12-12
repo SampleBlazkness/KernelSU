@@ -154,9 +154,11 @@ pub fn is_safe_mode() -> bool {
         || getprop("ro.sys.safemode")
             .as_ref()
             .is_some_and(|prop| prop == "1")
-        // Baked into init_boot/boot as `androidboot.ksu.safe_mode=1`: a rescue
-        // image that always skips modules without touching Android's own safe
-        // mode. Nothing else reads this property.
+        // Baked into the init_boot ramdisk as a plain file: patch init_boot,
+        // add /ksu_safe_mode, and the next boot skips every module. This is
+        // the carrier a user can change without touching vendor_boot.
+        || std::path::Path::new("/ksu_safe_mode").exists()
+        // Kept for boot images that carry the flag on the kernel cmdline.
         || getprop("ro.boot.ksu.safe_mode")
             .as_ref()
             .is_some_and(|prop| prop == "1");
