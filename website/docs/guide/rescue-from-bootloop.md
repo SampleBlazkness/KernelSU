@@ -43,6 +43,16 @@ KernelSU registers volume key listener during kernel module initialization (load
 If the module writes unreasonable code in initrc causing the device to fail to boot, this code will still be executed even in safe mode.
 :::
 
+#### Rescue with a patched init_boot {#init-boot-marker}
+
+The two methods above need the volume keys. If the keys don't respond, or nobody is near the device, put the marker in `init_boot` instead: add an empty `/ksu_safe_mode` to the ramdisk and flash that image. `ksuinit` reads it before `switch_root`, so every module is skipped on the next boot. `vendor_boot` and the volume-key code are not involved.
+
+```
+ksud boot-patch -b init_boot.img --safe-mode --out out/
+```
+
+After removing the bad module, tap the install button in the manager. `boot-patch` drops a stale marker unless `--safe-mode` is passed, so the next boot is normal again. Modules stay disabled after safe mode; the module menu has "enable all modules" and "disable all modules" to restore them in one step.
+
 #### Manual Rescue {#manual-rescue}
 
 When safe mode cannot solve the problem, you can try manual rescue. Choose the following methods according to the device status.

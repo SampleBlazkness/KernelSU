@@ -135,13 +135,15 @@ Options:
   -o, --out <OUT>                output path, if not specified, will use current directory
       --magiskboot <MAGISKBOOT>  magiskboot path, if not specified, will use builtin one
       --kmi <KMI>                KMI version, if specified, will use the specified KMI
-  -h, --help                     Print help
+        --safe-mode                write the safe-mode marker into the ramdisk
+    -h, --help                     Print help
 ```
 
 需要说明的几个选项：
 
 1. `--magiskboot` 选项可以指定 magiskboot 的路径，如果不指定，ksud 会在环境变量中查找；如果你不知道如何获取 magiskboot，可以查阅[这里](#patch-boot-image)；
 2. `--kmi` 选项可以指定 `KMI` 版本，如果你的设备内核名字没有遵循 KMI 规范，你可以通过这个选项来指定；
+3. `--safe-mode` 会把安全模式标记写进 ramdisk；不加这个选项时，之前留下的标记会被删除。见[救砖](rescue-from-bootloop.md#init-boot-marker)。
 
 最常见的使用方法为：
 

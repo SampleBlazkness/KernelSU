@@ -141,13 +141,15 @@ Options:
   -o, --out <OUT>                Output path. If not specified, the current directory will be used
       --magiskboot <MAGISKBOOT>  magiskboot path. If not specified, the built-in version will be used
       --kmi <KMI>                KMI version. If specified, the indicated KMI will be used
-  -h, --help                     Print help
+      --safe-mode                Write the safe-mode marker into the ramdisk
+      -h, --help                     Print help
 ```
 
 A few options that need to be explained:
 
 1. The `--magiskboot` option can specify the path of magiskboot. If not specified, ksud will look for it in the environment variables. If you don’t know how to get magiskboot, you can check [here](#patch-boot-image).
 2. The `--kmi` option can specify the `KMI` version. If the kernel name of your device doesn't follow the KMI specification, you can specify it using this option.
+3. The `--safe-mode` option writes the safe-mode marker into the ramdisk. Without it, a marker left over from an earlier patch is removed. See [rescue from bootloop](rescue-from-bootloop.md#init-boot-marker).
 
 The most common usage is:
 
