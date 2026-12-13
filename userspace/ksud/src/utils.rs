@@ -153,6 +153,16 @@ pub fn is_safe_mode() -> bool {
         .is_some_and(|prop| prop == "1")
         || getprop("ro.sys.safemode")
             .as_ref()
+            .is_some_and(|prop| prop == "1")
+        // Baked into the init_boot ramdisk as a plain file: ksuinit sees it
+        // before the switch to the system root and loads kernelsu.ko with
+        // safe_mode=1, which surfaces here through the module parameter.
+        || std::fs::read_to_string("/sys/module/kernelsu/parameters/safe_mode")
+            .map(|v| v.trim() == "Y")
+            .unwrap_or(false)
+        // Kept for boot images that carry the flag on the kernel cmdline.
+        || getprop("ro.boot.ksu.safe_mode")
+            .as_ref()
             .is_some_and(|prop| prop == "1");
     log::info!("safemode: {safemode}");
     if safemode {

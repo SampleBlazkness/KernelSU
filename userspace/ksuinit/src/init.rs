@@ -128,8 +128,20 @@ pub fn init() -> Result<()> {
 
 fn load_module_from_path(path: &str) -> Result<()> {
     anyhow::ensure!(rustix::process::getpid().is_init(), "Invalid process");
-    let buffer = std::fs::read(path).with_context(|| format!("Cannot read file {}", path))?;
-    let params = std::fs::read("/ksu_config").unwrap_or_default();
+    let buffer = std::fs::read(path).with_context(|| format!("Cannot read file {path}"))?;
+    let mut params = std::fs::read("/ksu_config").unwrap_or_default();
+    // A marker file in this ramdisk is the rescue switch: turn it into a module
+    // parameter before the system root replaces this one, so ksud can still see
+    // the state after the switch.
+    if std::path::Path::new("/ksu_safe_mode").exists() {
+        while params.last().is_some_and(|b| *b == 0) {
+            params.pop();
+        }
+        if !params.is_empty() {
+            params.push(b' ');
+        }
+        params.extend_from_slice(b"safe_mode=1");
+    }
     let params = unsafe { CString::from_vec_unchecked(params) };
     log::info!("load kernelsu with params {params:?}");
     ksuinit::load_module(&buffer, &params)
