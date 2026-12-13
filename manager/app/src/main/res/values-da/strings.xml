@@ -154,4 +154,9 @@
     <string name="settings_theme_pure_black_summary">Brug en helt sort baggrund i mørk tilstand</string>
     <string name="settings_theme_group_interface">Brugerflade</string>
     <string name="settings_theme_group_navigation">Navigation</string>
+    <string name="module_enable_all">Aktivér alle moduler</string>
+    <string name="module_disable_all">Deaktivér alle moduler</string>
+    <string name="module_all_enabled">Alle moduler aktiveret</string>
+    <string name="module_all_disabled">Alle moduler deaktiveret</string>
+    <string name="module_all_failed">%1$d moduler mislykkedes</string>
 </resources>

@@ -110,4 +110,9 @@
     <string name="settings_theme_pure_black_summary">V temnem načinu uporabi povsem črno ozadje</string>
     <string name="settings_theme_group_interface">Vmesnik</string>
     <string name="settings_theme_group_navigation">Krmarjenje</string>
+    <string name="module_enable_all">Omogoči vse module</string>
+    <string name="module_disable_all">Onemogoči vse module</string>
+    <string name="module_all_enabled">Vsi moduli omogočeni</string>
+    <string name="module_all_disabled">Vsi moduli onemogočeni</string>
+    <string name="module_all_failed">%1$d modulov ni uspelo</string>
 </resources>

@@ -375,4 +375,9 @@
     <string name="script_param_below_min">Debe ser como mínimo %d</string>
     <string name="script_param_above_max">Debe ser como máximo %d</string>
     <string name="script_param_invalid">Valor no válido</string>
+    <string name="module_enable_all">Activar todos los módulos</string>
+    <string name="module_disable_all">Desactivar todos los módulos</string>
+    <string name="module_all_enabled">Todos los módulos activados</string>
+    <string name="module_all_disabled">Todos los módulos desactivados</string>
+    <string name="module_all_failed">Error en %1$d módulo(s)</string>
 </resources>

@@ -156,7 +156,10 @@ fun ModulePager(
             viewModel.toggleSortEnabledFirst()
         },
         onEnableAllModules = {
-            viewModel.enableAllModules()
+            viewModel.setAllModules(true)
+        },
+        onDisableAllModules = {
+            viewModel.setAllModules(false)
         },
         onOpenWebUi = { module ->
             webUILauncher.launch(

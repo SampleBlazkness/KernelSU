@@ -344,6 +344,14 @@ fun ModulePagerMaterial(
                                     showDropdown = false
                                 },
                             )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.module_disable_all)) },
+                                onClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                    actions.onDisableAllModules()
+                                    showDropdown = false
+                                },
+                            )
                         }
                     }
                 },

@@ -149,4 +149,9 @@
     <string name="settings_theme_pure_black_summary">Gumamit ng purong itim na background sa dark mode</string>
     <string name="settings_theme_group_interface">Interface</string>
     <string name="settings_theme_group_navigation">Nabigasyon</string>
+    <string name="module_enable_all">I-enable ang lahat ng module</string>
+    <string name="module_disable_all">I-disable ang lahat ng module</string>
+    <string name="module_all_enabled">Naka-enable ang lahat ng module</string>
+    <string name="module_all_disabled">Naka-disable ang lahat ng module</string>
+    <string name="module_all_failed">%1$d module ang nabigo</string>
 </resources>

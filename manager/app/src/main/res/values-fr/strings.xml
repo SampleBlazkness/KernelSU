@@ -252,4 +252,9 @@
     <string name="profile_flags_desc_no_new_privs">Empêche toute élévation de privilèges supplémentaire via KernelSU dans le contexte de ce profil root.</string>
     <string name="install_force_backup">Sauvegarder comme image d\'origine</string>
     <string name="install_force_backup_summary">Veuillez vous assurer que l\'image boot sélectionnée est l\'image d\'origine</string>
+    <string name="module_enable_all">Activer tous les modules</string>
+    <string name="module_disable_all">Désactiver tous les modules</string>
+    <string name="module_all_enabled">Tous les modules sont activés</string>
+    <string name="module_all_disabled">Tous les modules sont désactivés</string>
+    <string name="module_all_failed">Échec pour %1$d module(s)</string>
 </resources>

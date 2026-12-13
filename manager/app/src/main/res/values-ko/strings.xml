@@ -188,4 +188,9 @@
     <string name="profile_flags_desc_no_new_privs">이 루트 프로필의 컨텍스트 내에서 KernelSU를 통한 추가 권한 상승을 방지합니다.</string>
     <string name="install_force_backup">순정 이미지로 백업</string>
     <string name="install_force_backup_summary">선택한 boot 이미지가 순정 이미지인지 확인하세요</string>
+    <string name="module_enable_all">모든 모듈 활성화</string>
+    <string name="module_disable_all">모든 모듈 비활성화</string>
+    <string name="module_all_enabled">모든 모듈이 활성화되었습니다</string>
+    <string name="module_all_disabled">모든 모듈이 비활성화되었습니다</string>
+    <string name="module_all_failed">%1$d개 모듈 실패</string>
 </resources>

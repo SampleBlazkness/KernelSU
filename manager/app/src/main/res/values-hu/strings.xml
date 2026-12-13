@@ -142,4 +142,9 @@ Csatlakozzon a %2$s csatornánkhoz</string>
     <string name="settings_theme_pure_black_summary">Tiszta fekete háttér használata sötét módban</string>
     <string name="settings_theme_group_interface">Felület</string>
     <string name="settings_theme_group_navigation">Navigáció</string>
+    <string name="module_enable_all">Összes modul engedélyezése</string>
+    <string name="module_disable_all">Összes modul letiltása</string>
+    <string name="module_all_enabled">Minden modul engedélyezve</string>
+    <string name="module_all_disabled">Minden modul letiltva</string>
+    <string name="module_all_failed">%1$d modul sikertelen</string>
 </resources>

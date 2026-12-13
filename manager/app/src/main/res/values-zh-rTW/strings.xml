@@ -186,4 +186,9 @@
     <string name="profile_flags_desc_no_new_privs">防止在此 Root Profile 的上下文中透過 KernelSU 進一步提升權限</string>
     <string name="install_force_backup">備份為原廠映像</string>
     <string name="install_force_backup_summary">請確保你選擇的 boot 映像是原廠映像</string>
+    <string name="module_enable_all">啟用所有模組</string>
+    <string name="module_disable_all">停用所有模組</string>
+    <string name="module_all_enabled">已啟用所有模組</string>
+    <string name="module_all_disabled">已停用所有模組</string>
+    <string name="module_all_failed">%1$d 個模組操作失敗</string>
 </resources>

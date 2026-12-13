@@ -148,4 +148,9 @@
     <string name="settings_theme_pure_black_summary">استخدم خلفية سوداء خالصة في الوضع الداكن</string>
     <string name="settings_theme_group_interface">الواجهة</string>
     <string name="settings_theme_group_navigation">التنقل</string>
+    <string name="module_enable_all">تفعيل جميع الوحدات</string>
+    <string name="module_disable_all">تعطيل جميع الوحدات</string>
+    <string name="module_all_enabled">تم تفعيل جميع الوحدات</string>
+    <string name="module_all_disabled">تم تعطيل جميع الوحدات</string>
+    <string name="module_all_failed">فشل %1$d وحدة</string>
 </resources>
