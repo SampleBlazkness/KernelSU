@@ -152,5 +152,5 @@
     <string name="module_disable_all">تعطيل جميع الوحدات</string>
     <string name="module_all_enabled">تم تفعيل جميع الوحدات</string>
     <string name="module_all_disabled">تم تعطيل جميع الوحدات</string>
-    <string name="module_all_failed">فشل %1$d وحدة</string>
+    <string name="module_all_failed">فشل %1$d وحدة: %2$s</string>
 </resources>

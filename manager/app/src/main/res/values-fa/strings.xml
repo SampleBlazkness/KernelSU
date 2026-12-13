@@ -80,5 +80,5 @@
     <string name="module_disable_all">غیرفعال‌سازی همه ماژول‌ها</string>
     <string name="module_all_enabled">همه ماژول‌ها فعال شدند</string>
     <string name="module_all_disabled">همه ماژول‌ها غیرفعال شدند</string>
-    <string name="module_all_failed">%1$d ماژول ناموفق</string>
+    <string name="module_all_failed">%1$d ماژول ناموفق: %2$s</string>
 </resources>

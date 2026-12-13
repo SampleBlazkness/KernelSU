@@ -190,5 +190,5 @@
     <string name="module_disable_all">停用所有模組</string>
     <string name="module_all_enabled">已啟用所有模組</string>
     <string name="module_all_disabled">已停用所有模組</string>
-    <string name="module_all_failed">%1$d 個模組操作失敗</string>
+    <string name="module_all_failed">%1$d 個模組操作失敗：%2$s</string>
 </resources>

@@ -173,5 +173,5 @@
     <string name="module_disable_all">Alle modules uitschakelen</string>
     <string name="module_all_enabled">Alle modules ingeschakeld</string>
     <string name="module_all_disabled">Alle modules uitgeschakeld</string>
-    <string name="module_all_failed">%1$d modules mislukt</string>
+    <string name="module_all_failed">%1$d modules mislukt: %2$s</string>
 </resources>

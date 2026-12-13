@@ -145,5 +145,5 @@
     <string name="module_disable_all">Disattiva tutti i moduli</string>
     <string name="module_all_enabled">Tutti i moduli attivati</string>
     <string name="module_all_disabled">Tutti i moduli disattivati</string>
-    <string name="module_all_failed">%1$d moduli non riusciti</string>
+    <string name="module_all_failed">%1$d moduli non riusciti: %2$s</string>
 </resources>

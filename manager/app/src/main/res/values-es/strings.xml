@@ -379,5 +379,5 @@
     <string name="module_disable_all">Desactivar todos los módulos</string>
     <string name="module_all_enabled">Todos los módulos activados</string>
     <string name="module_all_disabled">Todos los módulos desactivados</string>
-    <string name="module_all_failed">Error en %1$d módulo(s)</string>
+    <string name="module_all_failed">Error en %1$d módulo(s): %2$s</string>
 </resources>

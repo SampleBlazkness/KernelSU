@@ -53,5 +53,5 @@
     <string name="module_disable_all">Lumpuhkan semua modul</string>
     <string name="module_all_enabled">Semua modul didayakan</string>
     <string name="module_all_disabled">Semua modul dilumpuhkan</string>
-    <string name="module_all_failed">%1$d modul gagal</string>
+    <string name="module_all_failed">%1$d modul gagal: %2$s</string>
 </resources>

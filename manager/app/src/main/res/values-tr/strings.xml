@@ -259,5 +259,5 @@
     <string name="module_disable_all">Tüm modülleri devre dışı bırak</string>
     <string name="module_all_enabled">Tüm modüller etkinleştirildi</string>
     <string name="module_all_disabled">Tüm modüller devre dışı bırakıldı</string>
-    <string name="module_all_failed">%1$d modül başarısız</string>
+    <string name="module_all_failed">%1$d modül başarısız: %2$s</string>
 </resources>

@@ -97,5 +97,5 @@
     <string name="module_disable_all">Onemogući sve module</string>
     <string name="module_all_enabled">Svi moduli omogućeni</string>
     <string name="module_all_disabled">Svi moduli onemogućeni</string>
-    <string name="module_all_failed">%1$d modula nije uspjelo</string>
+    <string name="module_all_failed">%1$d modula nije uspjelo: %2$s</string>
 </resources>

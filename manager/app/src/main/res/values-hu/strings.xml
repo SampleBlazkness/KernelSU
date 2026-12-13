@@ -146,5 +146,5 @@ Csatlakozzon a %2$s csatornánkhoz</string>
     <string name="module_disable_all">Összes modul letiltása</string>
     <string name="module_all_enabled">Minden modul engedélyezve</string>
     <string name="module_all_disabled">Minden modul letiltva</string>
-    <string name="module_all_failed">%1$d modul sikertelen</string>
+    <string name="module_all_failed">%1$d modul sikertelen: %2$s</string>
 </resources>

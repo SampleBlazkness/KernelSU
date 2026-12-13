@@ -16,5 +16,5 @@
     <string name="module_disable_all">I-disable ang lahat ng module</string>
     <string name="module_all_enabled">Naka-enable ang lahat ng module</string>
     <string name="module_all_disabled">Naka-disable ang lahat ng module</string>
-    <string name="module_all_failed">%1$d module ang nabigo</string>
+    <string name="module_all_failed">%1$d module ang nabigo: %2$s</string>
 </resources>

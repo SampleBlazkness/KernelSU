@@ -95,5 +95,5 @@
     <string name="module_disable_all">Išjungti visus modulius</string>
     <string name="module_all_enabled">Visi moduliai įjungti</string>
     <string name="module_all_disabled">Visi moduliai išjungti</string>
-    <string name="module_all_failed">Nepavyko: %1$d</string>
+    <string name="module_all_failed">Nepavyko: %1$d: %2$s</string>
 </resources>

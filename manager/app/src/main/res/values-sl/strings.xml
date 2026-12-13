@@ -114,5 +114,5 @@
     <string name="module_disable_all">Onemogoči vse module</string>
     <string name="module_all_enabled">Vsi moduli omogočeni</string>
     <string name="module_all_disabled">Vsi moduli onemogočeni</string>
-    <string name="module_all_failed">%1$d modulov ni uspelo</string>
+    <string name="module_all_failed">%1$d modulov ni uspelo: %2$s</string>
 </resources>

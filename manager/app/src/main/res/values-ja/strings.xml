@@ -219,5 +219,5 @@
     <string name="module_disable_all">すべてのモジュールを無効化</string>
     <string name="module_all_enabled">すべてのモジュールを有効化しました</string>
     <string name="module_all_disabled">すべてのモジュールを無効化しました</string>
-    <string name="module_all_failed">%1$d 個のモジュールで失敗</string>
+    <string name="module_all_failed">%1$d 個のモジュールで失敗：%2$s</string>
 </resources>

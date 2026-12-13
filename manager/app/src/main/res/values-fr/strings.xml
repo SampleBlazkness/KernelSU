@@ -256,5 +256,5 @@
     <string name="module_disable_all">Désactiver tous les modules</string>
     <string name="module_all_enabled">Tous les modules sont activés</string>
     <string name="module_all_disabled">Tous les modules sont désactivés</string>
-    <string name="module_all_failed">Échec pour %1$d module(s)</string>
+    <string name="module_all_failed">Échec pour %1$d module(s): %2$s</string>
 </resources>

@@ -95,5 +95,5 @@ Junte-se ao nosso canal %2$s</string>
     <string name="module_disable_all">Desativar todos os módulos</string>
     <string name="module_all_enabled">Todos os módulos ativados</string>
     <string name="module_all_disabled">Todos os módulos desativados</string>
-    <string name="module_all_failed">Falha em %1$d módulo(s)</string>
+    <string name="module_all_failed">Falha em %1$d módulo(s): %2$s</string>
 </resources>

@@ -337,5 +337,5 @@
     <string name="module_disable_all">Nonaktifkan semua modul</string>
     <string name="module_all_enabled">Semua modul diaktifkan</string>
     <string name="module_all_disabled">Semua modul dinonaktifkan</string>
-    <string name="module_all_failed">%1$d modul gagal</string>
+    <string name="module_all_failed">%1$d modul gagal: %2$s</string>
 </resources>

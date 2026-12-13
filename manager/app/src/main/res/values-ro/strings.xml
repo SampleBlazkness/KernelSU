@@ -145,5 +145,5 @@
     <string name="module_disable_all">Dezactivează toate modulele</string>
     <string name="module_all_enabled">Toate modulele activate</string>
     <string name="module_all_disabled">Toate modulele dezactivate</string>
-    <string name="module_all_failed">%1$d module eșuate</string>
+    <string name="module_all_failed">%1$d module eșuate: %2$s</string>
 </resources>

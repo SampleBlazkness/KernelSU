@@ -488,11 +488,12 @@ class ModuleViewModel(
                 return@launch
             }
             val failed = withContext(Dispatchers.IO) {
-                targets.count { !toggleModuleUtil(it.id, enabled) }
+                targets.filterNot { toggleModuleUtil(it.id, enabled) }.map { it.name }
             }
             fetchModuleList(updateCheck = UpdateCheck.Await, resort = false)
             val message = when {
-                failed > 0 -> res.getString(R.string.module_all_failed).format(failed)
+                failed.isNotEmpty() -> res.getString(R.string.module_all_failed)
+                    .format(failed.size, failed.joinToString(", "))
                 enabled -> res.getString(R.string.module_all_enabled)
                 else -> res.getString(R.string.module_all_disabled)
             }

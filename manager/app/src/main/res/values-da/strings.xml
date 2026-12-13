@@ -158,5 +158,5 @@
     <string name="module_disable_all">Deaktivér alle moduler</string>
     <string name="module_all_enabled">Alle moduler aktiveret</string>
     <string name="module_all_disabled">Alle moduler deaktiveret</string>
-    <string name="module_all_failed">%1$d moduler mislykkedes</string>
+    <string name="module_all_failed">%1$d moduler mislykkedes: %2$s</string>
 </resources>

@@ -191,5 +191,5 @@
     <string name="module_disable_all">Деактивиране на всички модули</string>
     <string name="module_all_enabled">Всички модули са активирани</string>
     <string name="module_all_disabled">Всички модули са деактивирани</string>
-    <string name="module_all_failed">%1$d модула неуспешни</string>
+    <string name="module_all_failed">%1$d модула неуспешни: %2$s</string>
 </resources>

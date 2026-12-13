@@ -303,5 +303,5 @@
     <string name="module_disable_all">Tắt tất cả mô-đun</string>
     <string name="module_all_enabled">Đã bật tất cả mô-đun</string>
     <string name="module_all_disabled">Đã tắt tất cả mô-đun</string>
-    <string name="module_all_failed">%1$d mô-đun thất bại</string>
+    <string name="module_all_failed">%1$d mô-đun thất bại: %2$s</string>
 </resources>

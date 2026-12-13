@@ -220,5 +220,5 @@
     <string name="module_disable_all">ปิดใช้งานโมดูลทั้งหมด</string>
     <string name="module_all_enabled">เปิดใช้งานโมดูลทั้งหมดแล้ว</string>
     <string name="module_all_disabled">ปิดใช้งานโมดูลทั้งหมดแล้ว</string>
-    <string name="module_all_failed">ล้มเหลว %1$d โมดูล</string>
+    <string name="module_all_failed">ล้มเหลว %1$d โมดูล: %2$s</string>
 </resources>

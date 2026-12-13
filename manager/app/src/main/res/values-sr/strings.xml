@@ -26,5 +26,5 @@
     <string name="module_disable_all">Онемогући све модуле</string>
     <string name="module_all_enabled">Сви модули су омогућени</string>
     <string name="module_all_disabled">Сви модули су онемогућени</string>
-    <string name="module_all_failed">%1$d модула није успело</string>
+    <string name="module_all_failed">%1$d модула није успело: %2$s</string>
 </resources>

@@ -144,5 +144,5 @@ Liitu meie %2$si kanaliga</string>
     <string name="module_disable_all">Keela kõik moodulid</string>
     <string name="module_all_enabled">Kõik moodulid lubatud</string>
     <string name="module_all_disabled">Kõik moodulid keelatud</string>
-    <string name="module_all_failed">%1$d moodulit ebaõnnestus</string>
+    <string name="module_all_failed">%1$d moodulit ebaõnnestus: %2$s</string>
 </resources>
