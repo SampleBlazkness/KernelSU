@@ -144,4 +144,9 @@
     <string name="settings_theme_pure_black_summary">Tumšajā režīmā izmantot pilnīgi melnu fonu</string>
     <string name="settings_theme_group_interface">Saskarne</string>
     <string name="settings_theme_group_navigation">Navigācija</string>
+    <string name="module_enable_all">Iespējot visus moduļus</string>
+    <string name="module_disable_all">Atspējot visus moduļus</string>
+    <string name="module_all_enabled">Visi moduļi iespējoti</string>
+    <string name="module_all_disabled">Visi moduļi atspējoti</string>
+    <string name="module_all_failed">Neizdevās: %1$d: %2$s</string>
 </resources>

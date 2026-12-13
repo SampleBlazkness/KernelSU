@@ -478,6 +478,29 @@ class ModuleViewModel(
         }
     }
 
+    fun setAllModules(enabled: Boolean) {
+        viewModelScope.launch {
+            val res = ksuApp.resources
+            val targets = uiState.value.modules.filter { it.enabled != enabled && !it.remove }
+            if (targets.isEmpty()) {
+                val done = if (enabled) R.string.module_all_enabled else R.string.module_all_disabled
+                emitEffect(ModuleEffect.SnackBar(res.getString(done)))
+                return@launch
+            }
+            val failed = withContext(Dispatchers.IO) {
+                targets.filterNot { toggleModuleUtil(it.id, enabled) }.map { it.name }
+            }
+            fetchModuleList(updateCheck = UpdateCheck.Await, resort = false)
+            val message = when {
+                failed.isNotEmpty() -> res.getString(R.string.module_all_failed)
+                    .format(failed.size, failed.joinToString(", "))
+                enabled -> res.getString(R.string.module_all_enabled)
+                else -> res.getString(R.string.module_all_disabled)
+            }
+            emitEffect(ModuleEffect.SnackBar(message))
+        }
+    }
+
     fun uninstallModule(module: Module) {
         dismissConfirmRequest()
         viewModelScope.launch {

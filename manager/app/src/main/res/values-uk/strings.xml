@@ -191,4 +191,9 @@
     <string name="profile_flags_desc_no_new_privs">Запобігає подальшому підвищенню привілеїв через KernelSU у контексті цього root-профілю.</string>
     <string name="install_force_backup">Зберегти резервну копію як оригінальний образ</string>
     <string name="install_force_backup_summary">Будь ласка, переконайтеся, що вибраний образ boot є оригінальним образом</string>
+    <string name="module_enable_all">Увімкнути всі модулі</string>
+    <string name="module_disable_all">Вимкнути всі модулі</string>
+    <string name="module_all_enabled">Усі модулі увімкнено</string>
+    <string name="module_all_disabled">Усі модулі вимкнено</string>
+    <string name="module_all_failed">Не вдалося: %1$d: %2$s</string>
 </resources>

@@ -92,4 +92,9 @@
     <string name="settings_theme_pure_black_summary">डार्क मोड में पूरी तरह काली पृष्ठभूमि इस्तेमाल करें</string>
     <string name="settings_theme_group_interface">इंटरफ़ेस</string>
     <string name="settings_theme_group_navigation">नेविगेशन</string>
+    <string name="module_enable_all">सभी मॉड्यूल सक्षम करें</string>
+    <string name="module_disable_all">सभी मॉड्यूल अक्षम करें</string>
+    <string name="module_all_enabled">सभी मॉड्यूल सक्षम किए गए</string>
+    <string name="module_all_disabled">सभी मॉड्यूल अक्षम किए गए</string>
+    <string name="module_all_failed">%1$d मॉड्यूल विफल: %2$s</string>
 </resources>

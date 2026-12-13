@@ -91,4 +91,9 @@ Junte-se ao nosso canal %2$s</string>
     <string name="settings_theme_pure_black_summary">Usar um fundo preto puro no modo escuro</string>
     <string name="settings_theme_group_interface">Interface</string>
     <string name="settings_theme_group_navigation">Navegação</string>
+    <string name="module_enable_all">Ativar todos os módulos</string>
+    <string name="module_disable_all">Desativar todos os módulos</string>
+    <string name="module_all_enabled">Todos os módulos ativados</string>
+    <string name="module_all_disabled">Todos os módulos desativados</string>
+    <string name="module_all_failed">Falha em %1$d módulo(s): %2$s</string>
 </resources>

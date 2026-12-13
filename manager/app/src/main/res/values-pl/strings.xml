@@ -191,4 +191,9 @@
     <string name="profile_flags_desc_no_new_privs">Zapobiega dalszemu podnoszeniu uprawnień przez KernelSU w kontekście tego profilu root.</string>
     <string name="install_force_backup">Utwórz kopię zapasową jako obraz fabryczny</string>
     <string name="install_force_backup_summary">Upewnij się, że wybrany obraz boot to obraz fabryczny</string>
+    <string name="module_enable_all">Włącz wszystkie moduły</string>
+    <string name="module_disable_all">Wyłącz wszystkie moduły</string>
+    <string name="module_all_enabled">Wszystkie moduły włączone</string>
+    <string name="module_all_disabled">Wszystkie moduły wyłączone</string>
+    <string name="module_all_failed">Nie udało się: %1$d: %2$s</string>
 </resources>

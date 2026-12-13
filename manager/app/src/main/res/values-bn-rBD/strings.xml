@@ -63,4 +63,9 @@
     <string name="settings_theme_pure_black_summary">ডার্ক মোডে খাঁটি কালো পটভূমি ব্যবহার করুন</string>
     <string name="settings_theme_group_interface">ইন্টারফেস</string>
     <string name="settings_theme_group_navigation">নেভিগেশন</string>
+    <string name="module_enable_all">Enable all modules</string>
+    <string name="module_disable_all">Disable all modules</string>
+    <string name="module_all_enabled">All modules enabled</string>
+    <string name="module_all_disabled">All modules disabled</string>
+    <string name="module_all_failed">%1$d module(s) failed: %2$s</string>
 </resources>

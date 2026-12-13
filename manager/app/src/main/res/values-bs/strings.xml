@@ -93,4 +93,9 @@
     <string name="settings_theme_pure_black_summary">Koristi potpuno crnu pozadinu u tamnom načinu</string>
     <string name="settings_theme_group_interface">Sučelje</string>
     <string name="settings_theme_group_navigation">Navigacija</string>
+    <string name="module_enable_all">Omogući sve module</string>
+    <string name="module_disable_all">Onemogući sve module</string>
+    <string name="module_all_enabled">Svi moduli omogućeni</string>
+    <string name="module_all_disabled">Svi moduli onemogućeni</string>
+    <string name="module_all_failed">%1$d modula nije uspjelo: %2$s</string>
 </resources>

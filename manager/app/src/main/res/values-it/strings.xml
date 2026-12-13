@@ -141,4 +141,9 @@
     <string name="settings_theme_pure_black_summary">Usa uno sfondo nero puro in modalità scura</string>
     <string name="settings_theme_group_interface">Interfaccia</string>
     <string name="settings_theme_group_navigation">Navigazione</string>
+    <string name="module_enable_all">Attiva tutti i moduli</string>
+    <string name="module_disable_all">Disattiva tutti i moduli</string>
+    <string name="module_all_enabled">Tutti i moduli attivati</string>
+    <string name="module_all_disabled">Tutti i moduli disattivati</string>
+    <string name="module_all_failed">%1$d moduli non riusciti: %2$s</string>
 </resources>

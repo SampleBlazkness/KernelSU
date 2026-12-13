@@ -370,4 +370,9 @@
     <string name="script_param_below_min">不能小于 %d</string>
     <string name="script_param_above_max">不能大于 %d</string>
     <string name="script_param_invalid">无效的值</string>
+    <string name="module_enable_all">启用所有模块</string>
+    <string name="module_disable_all">禁用所有模块</string>
+    <string name="module_all_enabled">已启用所有模块</string>
+    <string name="module_all_disabled">已禁用所有模块</string>
+    <string name="module_all_failed">%1$d 个模块操作失败：%2$s</string>
 </resources>
