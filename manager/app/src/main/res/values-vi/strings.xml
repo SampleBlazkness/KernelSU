@@ -299,4 +299,9 @@
     <string name="nav_rail_collapse">Thu gọn thanh điều hướng</string>
     <string name="settings_navigation_badge">Biểu tượng Điều hướng</string>
     <string name="settings_navigation_badge_summary">Hiển thị số lượng ứng dụng được cấp phép và số lượng module được kích hoạt trên thanh điều hướng.</string>
+    <string name="module_enable_all">Bật tất cả mô-đun</string>
+    <string name="module_disable_all">Tắt tất cả mô-đun</string>
+    <string name="module_all_enabled">Đã bật tất cả mô-đun</string>
+    <string name="module_all_disabled">Đã tắt tất cả mô-đun</string>
+    <string name="module_all_failed">%1$d mô-đun thất bại: %2$s</string>
 </resources>

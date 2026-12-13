@@ -32,4 +32,9 @@
     <string name="settings_theme_pure_black_summary">డార్క్ మోడ్‌లో పూర్తిగా నలుపు నేపథ్యాన్ని ఉపయోగించండి</string>
     <string name="settings_theme_group_interface">ఇంటర్‌ఫేస్</string>
     <string name="settings_theme_group_navigation">నావిగేషన్</string>
+    <string name="module_enable_all">Enable all modules</string>
+    <string name="module_disable_all">Disable all modules</string>
+    <string name="module_all_enabled">All modules enabled</string>
+    <string name="module_all_disabled">All modules disabled</string>
+    <string name="module_all_failed">%1$d module(s) failed: %2$s</string>
 </resources>

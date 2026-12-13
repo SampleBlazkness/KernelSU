@@ -188,4 +188,9 @@
     <string name="profile_flags_desc_no_new_privs">Sprječava daljnju eskalaciju privilegija putem KernelSU-a unutar konteksta ovog root profila.</string>
     <string name="install_force_backup">Sigurnosno kopiraj kao izvornu sliku</string>
     <string name="install_force_backup_summary">Provjerite je li odabrana boot slika izvorna slika</string>
+    <string name="module_enable_all">Enable all modules</string>
+    <string name="module_disable_all">Disable all modules</string>
+    <string name="module_all_enabled">All modules enabled</string>
+    <string name="module_all_disabled">All modules disabled</string>
+    <string name="module_all_failed">%1$d module(s) failed: %2$s</string>
 </resources>

@@ -78,6 +78,8 @@ data class ModuleActions(
     val onOpenRepo: () -> Unit,
     val onToggleSortActionFirst: () -> Unit,
     val onToggleSortEnabledFirst: () -> Unit,
+    val onEnableAllModules: () -> Unit,
+    val onDisableAllModules: () -> Unit,
     val onOpenWebUi: (Module) -> Unit,
     val onToggleModule: (Module) -> Unit,
     val onUninstallModule: (Module) -> Unit,

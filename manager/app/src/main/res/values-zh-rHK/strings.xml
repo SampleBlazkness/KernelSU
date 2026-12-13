@@ -300,4 +300,9 @@
     <string name="module_shortcut_scheme_copied">已複製 URL scheme</string>
     <string name="settings_navigation_badge">底部欄標記</string>
     <string name="settings_navigation_badge_summary">在底部欄顯示已授權 App 及已啟用模組數量</string>
+    <string name="module_enable_all">啟用所有模組</string>
+    <string name="module_disable_all">停用所有模組</string>
+    <string name="module_all_enabled">已啟用所有模組</string>
+    <string name="module_all_disabled">已停用所有模組</string>
+    <string name="module_all_failed">%1$d 個模組操作失敗：%2$s</string>
 </resources>

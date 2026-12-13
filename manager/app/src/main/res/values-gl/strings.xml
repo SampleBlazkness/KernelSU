@@ -17,4 +17,9 @@
     <string name="settings_theme_pure_black_summary">Usar un fondo negro puro no modo escuro</string>
     <string name="settings_theme_group_interface">Interface</string>
     <string name="settings_theme_group_navigation">Navegación</string>
+    <string name="module_enable_all">Activar todos os módulos</string>
+    <string name="module_disable_all">Desactivar todos os módulos</string>
+    <string name="module_all_enabled">Todos os módulos activados</string>
+    <string name="module_all_disabled">Todos os módulos desactivados</string>
+    <string name="module_all_failed">Fallaron %1$d módulos: %2$s</string>
 </resources>

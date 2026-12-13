@@ -169,4 +169,9 @@
     <string name="settings_theme_pure_black_summary">Gebruik een pikzwarte achtergrond in de donkere modus</string>
     <string name="settings_theme_group_interface">Interface</string>
     <string name="settings_theme_group_navigation">Navigatie</string>
+    <string name="module_enable_all">Alle modules inschakelen</string>
+    <string name="module_disable_all">Alle modules uitschakelen</string>
+    <string name="module_all_enabled">Alle modules ingeschakeld</string>
+    <string name="module_all_disabled">Alle modules uitgeschakeld</string>
+    <string name="module_all_failed">%1$d modules mislukt: %2$s</string>
 </resources>

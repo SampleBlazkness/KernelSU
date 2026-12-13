@@ -109,4 +109,9 @@ Kanalımıza %2$s qoşulun</string>
     <string name="settings_theme_pure_black_summary">Qaranlıq rejimdə tam qara fondan istifadə edin</string>
     <string name="settings_theme_group_interface">İnterfeys</string>
     <string name="settings_theme_group_navigation">Naviqasiya</string>
+    <string name="module_enable_all">Bütün modulları aktivləşdir</string>
+    <string name="module_disable_all">Bütün modulları deaktivləşdir</string>
+    <string name="module_all_enabled">Bütün modullar aktivləşdirildi</string>
+    <string name="module_all_disabled">Bütün modullar deaktivləşdirildi</string>
+    <string name="module_all_failed">%1$d modul uğursuz: %2$s</string>
 </resources>

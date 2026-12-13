@@ -333,4 +333,9 @@
     <string name="nav_rail_collapse">Ciutkan bilah navigasi</string>
     <string name="settings_navigation_badge">Lencana navigasi</string>
     <string name="settings_navigation_badge_summary">Tampilkan jumlah aplikasi yang diberi akses dan modul aktif pada bilah navigasi</string>
+    <string name="module_enable_all">Aktifkan semua modul</string>
+    <string name="module_disable_all">Nonaktifkan semua modul</string>
+    <string name="module_all_enabled">Semua modul diaktifkan</string>
+    <string name="module_all_disabled">Semua modul dinonaktifkan</string>
+    <string name="module_all_failed">%1$d modul gagal: %2$s</string>
 </resources>

@@ -91,4 +91,9 @@
     <string name="settings_theme_pure_black_summary">Naudoti visiškai juodą foną tamsiuoju režimu</string>
     <string name="settings_theme_group_interface">Sąsaja</string>
     <string name="settings_theme_group_navigation">Naršymas</string>
+    <string name="module_enable_all">Įjungti visus modulius</string>
+    <string name="module_disable_all">Išjungti visus modulius</string>
+    <string name="module_all_enabled">Visi moduliai įjungti</string>
+    <string name="module_all_disabled">Visi moduliai išjungti</string>
+    <string name="module_all_failed">Nepavyko: %1$d: %2$s</string>
 </resources>

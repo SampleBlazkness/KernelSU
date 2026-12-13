@@ -22,4 +22,9 @@
     <string name="settings_theme_pure_black_summary">Користи потпуно црну позадину у тамном режиму</string>
     <string name="settings_theme_group_interface">Интерфејс</string>
     <string name="settings_theme_group_navigation">Навигација</string>
+    <string name="module_enable_all">Омогући све модуле</string>
+    <string name="module_disable_all">Онемогући све модуле</string>
+    <string name="module_all_enabled">Сви модули су омогућени</string>
+    <string name="module_all_disabled">Сви модули су онемогућени</string>
+    <string name="module_all_failed">%1$d модула није успело: %2$s</string>
 </resources>

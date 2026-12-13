@@ -91,4 +91,9 @@
     <string name="settings_theme_pure_black_summary">שימוש ברקע שחור לחלוטין במצב כהה</string>
     <string name="settings_theme_group_interface">ממשק</string>
     <string name="settings_theme_group_navigation">ניווט</string>
+    <string name="module_enable_all">הפעל את כל המודולים</string>
+    <string name="module_disable_all">השבת את כל המודולים</string>
+    <string name="module_all_enabled">כל המודולים הופעלו</string>
+    <string name="module_all_disabled">כל המודולים הושבתו</string>
+    <string name="module_all_failed">%1$d מודולים נכשלו: %2$s</string>
 </resources>

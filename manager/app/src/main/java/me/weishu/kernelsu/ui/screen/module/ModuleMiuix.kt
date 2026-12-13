@@ -287,6 +287,22 @@ fun ModulePagerMiuix(
                                         dismiss()
                                     },
                                 )
+                                GlassPopupItem(
+                                    text = stringResource(R.string.module_enable_all),
+                                    selected = false,
+                                    onClick = {
+                                        actions.onEnableAllModules()
+                                        dismiss()
+                                    },
+                                )
+                                GlassPopupItem(
+                                    text = stringResource(R.string.module_disable_all),
+                                    selected = false,
+                                    onClick = {
+                                        actions.onDisableAllModules()
+                                        dismiss()
+                                    },
+                                )
                             }
                         }
                     },
