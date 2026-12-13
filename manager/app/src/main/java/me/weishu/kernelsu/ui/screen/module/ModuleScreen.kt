@@ -155,6 +155,9 @@ fun ModulePager(
         onToggleSortEnabledFirst = {
             viewModel.toggleSortEnabledFirst()
         },
+        onEnableAllModules = {
+            viewModel.enableAllModules()
+        },
         onOpenWebUi = { module ->
             webUILauncher.launch(
                 Intent(context, WebUIActivity::class.java)

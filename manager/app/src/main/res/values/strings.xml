@@ -376,4 +376,8 @@
     <string name="script_param_below_min">Must be at least %d</string>
     <string name="script_param_above_max">Must be at most %d</string>
     <string name="script_param_invalid">Invalid value</string>
+    <string name="module_enable_all">Enable all modules</string>
+    <string name="module_enable_all_empty">All modules are already enabled</string>
+    <string name="module_enable_all_success">Enabled %1$d module(s), reboot to apply</string>
+    <string name="module_enable_all_failed">Failed to enable %1$d module(s)</string>
 </resources>

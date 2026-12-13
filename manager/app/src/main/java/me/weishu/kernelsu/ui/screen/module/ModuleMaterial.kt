@@ -63,6 +63,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CheckableDropdownMenuItem
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.FilledTonalButton
@@ -335,6 +336,14 @@ fun ModulePagerMaterial(
                                     shapes = MenuDefaults.itemShape(index = 1, count = 2),
                                 )
                             }
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.module_enable_all)) },
+                                onClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                    actions.onEnableAllModules()
+                                    showDropdown = false
+                                },
+                            )
                         }
                     }
                 },

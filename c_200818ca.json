@@ -1,0 +1,245 @@
+{
+  "sha": "200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+  "node_id": "C_kwDOIlmzK9oAKDIwMDgxOGNhYmY4ZmY4YmE4NTdkZWUwNjhjNWZhZTVhZTYzYWU2YWE",
+  "commit": {
+    "author": {
+      "name": "Ylarod",
+      "email": "me@ylarod.cn",
+      "date": "2026-10-15T12:41:13Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-10-15T12:41:13Z"
+    },
+    "message": "Support hot installing modules (#3901)\n\n## Summary\n\nOfficial support for hot installing modules, so metamodules no longer\nneed to carry their own hack (e.g. backslashxx/mountify@5bdfb8f). It\nkeeps the existing convention, so modules that already use it work\nunchanged:\n\n```sh\n# customize.sh\nexport MODULE_HOT_INSTALL_REQUEST=true\nexport MODULE_HOT_RUN_SCRIPT=hotinstall.sh   # optional\n```\n\n### Behavior\n\nAfter the install script (including a metamodule's `metainstall.sh`)\nsucceeds, ksud:\n\n1. Replaces `/data/adb/modules/<id>` with the staged dir. The old dir is\nmoved to `/data/adb/ksu/hot_install_trash/` and deleted on the next\npost-fs-data, so processes and mounts still using it keep working until\nthen. If the move fails the old dir is restored and the regular path is\nused.\n2. Loads `sepolicy.rule` (rules are additive; dropped rules stay until\nreboot).\n3. Runs `MODULE_HOT_RUN_SCRIPT` from the live module dir via\n`exec_script` (same env/cgroup/process group as boot scripts) in init's\nmount namespace, waiting up to 30s.\n4. Leaves no `update` flag.\n\nIt falls back to the regular reboot path, printing the reason, when\ninstalling a metamodule, in safe mode, or when `MODULE_HOT_RUN_SCRIPT`\nis not a relative path to a file in the module.\n\nOnly applied on the next boot: `system/` mounts, `system.prop`, `initrc`\nand the boot stage scripts. The old version is not stopped and\n`uninstall.sh` is not run; that is up to the hot run script.\n\n### Compatibility\n\n- `installer.sh` exports `KSU_HAS_HOT_INSTALL=true`; metamodules can\nskip their own implementation when it is set.\n- Older metamodules that still swap the dirs themselves keep working:\nthe marker moves along with the module dir, ksud sees no request in\n`modules_update` and takes the regular path (and removes the stray\nmarker).\n\n### Manager\n\nThe reboot button is only shown when a flashed module still has the\n`update` flag.\n\n### Docs\n\n`module.md` (new \"Hot install\" section, `KSU_HAS_HOT_INSTALL`) and\n`metamodule.md`, en and zh_CN.\n\n## Testing\n\n- `cargo clippy --target aarch64-linux-android --release` and\n`:app:compileDebugKotlin` pass.\n- Not yet tested on a device.",
+    "tree": {
+      "sha": "c00c3f75b110704ec7596e215dbeb391aea838de",
+      "url": "https://api.github.com/repos/tiann/KernelSU/git/trees/c00c3f75b110704ec7596e215dbeb391aea838de"
+    },
+    "url": "https://api.github.com/repos/tiann/KernelSU/git/commits/200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq0MnpCRC1aQ7uu5UhlAAA7noQAJgszNfV8IIbWwv8/hyLhvhg\nFWk1SzUfZtvAd/IFhZ2LvKmgBS/BE9+KC28hzU5i9X7vYv+tSw4pd2QX/4mjJxHw\nylZ7dxKu00j3r2jPzVs1iVdEskiNVrIvlobuegCPMB8u505zyAbdYjCxtHJjOdAh\ngtxC6gKZkOZRSMiAR/Y02+hEPjaXZdTPIIEblO+eg37RRfmPcqZCtTxx+Ukj11Gn\n98sj3CZMoaVkXSveskkeLvCyHJs2HrRuRmrC4FIAPsEBkO+EAX6uO5aSpop939vM\nTkDwJAqLYadTds/RZQcr4J2XbOljoLc0TkASLeAnUJiyUG9N0PN5sDzSgSKs/a+J\nuSJA+yIb3NtaXRt+4C5A5sauNy9HAq7Cputt3qnF30Hjw1YUPbvpwQyRP9LFI056\nUZ+NMXKB0Zd0eMcrB6QRtNLhNWP/AwoMz6NcT3Jr7ZTKzdIyaCdBOOVUutre/4yc\nJ7dKnB8JCjebOdvWaDKB3Gqq7oWiorrUOqZUD4cg9lI7awOZ4hdSLiSDa1qGKvfR\nhQUztWoeLNMxU2wilt1vHLxHmV3Fz82LYtAcOvEfawH2ne7exPwona9ARDLRAmFS\n50q3AwP4HAMDXgZRf2IBhswtlj5/9ve+j6P0Zs+p2mYLcQQwxHCB52a7EqoXqD8l\nUq0rCnkqSPt7shXJ4+8D\n=Toyh\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree c00c3f75b110704ec7596e215dbeb391aea838de\nparent b94e0916bf6394cb75b03f50b0e8f5a90de3471c\nauthor Ylarod <me@ylarod.cn> 1792068073 +0800\ncommitter GitHub <noreply@github.com> 1792068073 +0800\n\nSupport hot installing modules (#3901)\n\n## Summary\n\nOfficial support for hot installing modules, so metamodules no longer\nneed to carry their own hack (e.g. backslashxx/mountify@5bdfb8f). It\nkeeps the existing convention, so modules that already use it work\nunchanged:\n\n```sh\n# customize.sh\nexport MODULE_HOT_INSTALL_REQUEST=true\nexport MODULE_HOT_RUN_SCRIPT=hotinstall.sh   # optional\n```\n\n### Behavior\n\nAfter the install script (including a metamodule's `metainstall.sh`)\nsucceeds, ksud:\n\n1. Replaces `/data/adb/modules/<id>` with the staged dir. The old dir is\nmoved to `/data/adb/ksu/hot_install_trash/` and deleted on the next\npost-fs-data, so processes and mounts still using it keep working until\nthen. If the move fails the old dir is restored and the regular path is\nused.\n2. Loads `sepolicy.rule` (rules are additive; dropped rules stay until\nreboot).\n3. Runs `MODULE_HOT_RUN_SCRIPT` from the live module dir via\n`exec_script` (same env/cgroup/process group as boot scripts) in init's\nmount namespace, waiting up to 30s.\n4. Leaves no `update` flag.\n\nIt falls back to the regular reboot path, printing the reason, when\ninstalling a metamodule, in safe mode, or when `MODULE_HOT_RUN_SCRIPT`\nis not a relative path to a file in the module.\n\nOnly applied on the next boot: `system/` mounts, `system.prop`, `initrc`\nand the boot stage scripts. The old version is not stopped and\n`uninstall.sh` is not run; that is up to the hot run script.\n\n### Compatibility\n\n- `installer.sh` exports `KSU_HAS_HOT_INSTALL=true`; metamodules can\nskip their own implementation when it is set.\n- Older metamodules that still swap the dirs themselves keep working:\nthe marker moves along with the module dir, ksud sees no request in\n`modules_update` and takes the regular path (and removes the stray\nmarker).\n\n### Manager\n\nThe reboot button is only shown when a flashed module still has the\n`update` flag.\n\n### Docs\n\n`module.md` (new \"Hot install\" section, `KSU_HAS_HOT_INSTALL`) and\n`metamodule.md`, en and zh_CN.\n\n## Testing\n\n- `cargo clippy --target aarch64-linux-android --release` and\n`:app:compileDebugKotlin` pass.\n- Not yet tested on a device.",
+      "verified_at": "2026-10-15T12:41:13Z"
+    }
+  },
+  "url": "https://api.github.com/repos/tiann/KernelSU/commits/200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+  "html_url": "https://github.com/tiann/KernelSU/commit/200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+  "comments_url": "https://api.github.com/repos/tiann/KernelSU/commits/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/comments",
+  "author": {
+    "login": "Ylarod",
+    "id": 30978685,
+    "node_id": "MDQ6VXNlcjMwOTc4Njg1",
+    "avatar_url": "https://avatars.githubusercontent.com/u/30978685?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Ylarod",
+    "html_url": "https://github.com/Ylarod",
+    "followers_url": "https://api.github.com/users/Ylarod/followers",
+    "following_url": "https://api.github.com/users/Ylarod/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Ylarod/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Ylarod/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Ylarod/subscriptions",
+    "organizations_url": "https://api.github.com/users/Ylarod/orgs",
+    "repos_url": "https://api.github.com/users/Ylarod/repos",
+    "events_url": "https://api.github.com/users/Ylarod/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Ylarod/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "b94e0916bf6394cb75b03f50b0e8f5a90de3471c",
+      "url": "https://api.github.com/repos/tiann/KernelSU/commits/b94e0916bf6394cb75b03f50b0e8f5a90de3471c",
+      "html_url": "https://github.com/tiann/KernelSU/commit/b94e0916bf6394cb75b03f50b0e8f5a90de3471c"
+    }
+  ],
+  "stats": {
+    "total": 367,
+    "additions": 363,
+    "deletions": 4
+  },
+  "files": [
+    {
+      "sha": "ad3aaeaaca5f13bb7c2b6bc36fdc0fdfb9e024f9",
+      "filename": "manager/app/src/main/java/me/weishu/kernelsu/ui/screen/flash/FlashUtils.kt",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/manager%2Fapp%2Fsrc%2Fmain%2Fjava%2Fme%2Fweishu%2Fkernelsu%2Fui%2Fscreen%2Fflash%2FFlashUtils.kt",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/manager%2Fapp%2Fsrc%2Fmain%2Fjava%2Fme%2Fweishu%2Fkernelsu%2Fui%2Fscreen%2Fflash%2FFlashUtils.kt",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/manager%2Fapp%2Fsrc%2Fmain%2Fjava%2Fme%2Fweishu%2Fkernelsu%2Fui%2Fscreen%2Fflash%2FFlashUtils.kt?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -107,14 +107,16 @@ fun flashModulesSequentially(\n     onStdout: (String) -> Unit,\n     onStderr: (String) -> Unit\n ): FlashResult {\n+    var needsReboot = false\n     for (uri in uris) {\n         flashModule(uri, onStdout, onStderr).apply {\n+            needsReboot = needsReboot || showReboot\n             if (code != 0) {\n-                return FlashResult(code, err, showReboot)\n+                return FlashResult(code, err, needsReboot)\n             }\n         }\n     }\n-    return FlashResult(0, \"\", true)\n+    return FlashResult(0, \"\", needsReboot)\n }\n \n fun flashIt("
+    },
+    {
+      "sha": "4044f77be147ba866bcc7d4f3a22fee203bb41eb",
+      "filename": "manager/app/src/main/java/me/weishu/kernelsu/ui/util/KsuCli.kt",
+      "status": "modified",
+      "additions": 20,
+      "deletions": 1,
+      "changes": 21,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/manager%2Fapp%2Fsrc%2Fmain%2Fjava%2Fme%2Fweishu%2Fkernelsu%2Fui%2Futil%2FKsuCli.kt",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/manager%2Fapp%2Fsrc%2Fmain%2Fjava%2Fme%2Fweishu%2Fkernelsu%2Fui%2Futil%2FKsuCli.kt",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/manager%2Fapp%2Fsrc%2Fmain%2Fjava%2Fme%2Fweishu%2Fkernelsu%2Fui%2Futil%2FKsuCli.kt?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -33,6 +33,7 @@ import java.io.IOException\n import java.nio.ByteBuffer\n import java.nio.charset.StandardCharsets\n import java.util.concurrent.TimeUnit\n+import java.util.zip.ZipFile\n \n /**\n  * @author weishu\n@@ -239,12 +240,30 @@ fun flashModule(\n         val cmd = \"module install ${file.absolutePath}\"\n         val result = flashWithIO(\"${getKsuDaemonPath()} $cmd\", onStdout, onStderr)\n         Log.i(\"KernelSU\", \"install module $uri result: $result\")\n-        return FlashResult(result)\n+        return FlashResult(result, result.isSuccess && moduleNeedsReboot(file))\n     } finally {\n         file.delete()\n     }\n }\n \n+private val MODULE_ID_REGEX = Regex(\"^[a-zA-Z][a-zA-Z0-9._-]+$\")\n+\n+// A hot installed module goes live without leaving the \"update\" flag behind\n+private fun moduleNeedsReboot(zip: File): Boolean {\n+    val id = runCatching {\n+        ZipFile(zip).use { archive ->\n+            val entry = archive.getEntry(\"module.prop\") ?: return@use null\n+            archive.getInputStream(entry).bufferedReader().useLines { lines ->\n+                lines.map { it.trim() }.firstOrNull { it.startsWith(\"id=\") }?.substringAfter('=')?.trim()\n+            }\n+        }\n+    }.getOrNull()\n+    if (id == null || !MODULE_ID_REGEX.matches(id)) return true\n+    val dir = \"/data/adb/modules/$id\"\n+    // Any failure to check counts as needing a reboot\n+    return !ShellUtils.fastCmdResult(getRootShell(), \"[ -d $dir ] && [ ! -e $dir/update ]\")\n+}\n+\n fun runModuleAction(\n     moduleId: String, onStdout: (String) -> Unit, onStderr: (String) -> Unit\n ): Boolean {"
+    },
+    {
+      "sha": "c1e823c3226f66c7dfeb318c96584f92cb02773e",
+      "filename": "userspace/ksud/src/defs.rs",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Fdefs.rs",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Fdefs.rs",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/userspace%2Fksud%2Fsrc%2Fdefs.rs?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -4,6 +4,7 @@ mod android {\n     use std::time::Duration;\n \n     pub const BOOT_STAGE_TIMEOUT: Duration = Duration::from_secs(35);\n+    pub const HOT_INSTALL_SCRIPT_TIMEOUT: Duration = Duration::from_secs(30);\n     pub const EMULATED_SOFT_REBOOT_TIMEOUT: Duration = Duration::from_secs(5);\n     pub const WAITSYS_READY_TIMEOUT: Duration = Duration::from_secs(2);\n     pub const WAITSYS_STOP_TIMEOUT: Duration = Duration::from_secs(5);\n@@ -29,6 +30,8 @@ mod android {\n     pub const MODULE_DIR: &str = concatcp!(ADB_DIR, \"modules/\");\n     pub const MODULE_UPDATE_DIR: &str = concatcp!(ADB_DIR, \"modules_update/\");\n     pub const METAMODULE_DIR: &str = concatcp!(ADB_DIR, \"metamodule/\");\n+    // Replaced module dirs are parked here until the next boot\n+    pub const HOT_INSTALL_TRASH_DIR: &str = concatcp!(WORKING_DIR, \"hot_install_trash/\");\n \n     // Prefer /metadata/watchdog/ when present, else /metadata\n     pub const PREINIT_DIR_WATCHDOG: &str = \"/metadata/watchdog/ksu/\";\n@@ -42,6 +45,8 @@ mod android {\n     pub const UPDATE_FILE_NAME: &str = \"update\";\n     pub const REMOVE_FILE_NAME: &str = \"remove\";\n     pub const MODULE_INIT_RC_DIR: &str = \"initrc\";\n+    // Written by installer.sh when customize.sh requests a hot install\n+    pub const HOT_INSTALL_MARKER: &str = \".ksu_hot_install\";\n \n     // Module config system\n     pub const MODULE_CONFIG_DIR: &str = concatcp!(WORKING_DIR, \"module_configs/\");"
+    },
+    {
+      "sha": "952daee515ca51fbb2ab3417eee25c70c2988ec5",
+      "filename": "userspace/ksud/src/hot_install.rs",
+      "status": "added",
+      "additions": 215,
+      "deletions": 0,
+      "changes": 215,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Fhot_install.rs",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Fhot_install.rs",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/userspace%2Fksud%2Fsrc%2Fhot_install.rs?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -0,0 +1,215 @@\n+//! Hot install: make a freshly installed module live without a reboot.\n+//!\n+//! A module opts in from customize.sh with `MODULE_HOT_INSTALL_REQUEST=true` (and optionally\n+//! `MODULE_HOT_RUN_SCRIPT=<script>`). installer.sh records the request in a marker file inside\n+//! the staged module dir; after the install script succeeds ksud moves the staged dir over the\n+//! live one, applies sepolicy.rule and runs the requested script. Anything that only happens at\n+//! boot (mounting system/, system.prop, post-fs-data.sh, ...) still waits for the next boot.\n+\n+use crate::{\n+    assets, defs,\n+    module::{ScriptWait, exec_script_with},\n+    sepolicy,\n+    utils::{ensure_dir_exists, is_safe_mode, switch_mnt_ns},\n+};\n+\n+use anyhow::{Context, Result, bail};\n+use log::{info, warn};\n+\n+use std::{\n+    fs::{canonicalize, remove_dir_all, remove_file, rename},\n+    os::unix::process::CommandExt,\n+    path::{Component, Path, PathBuf},\n+    process::{Command, Stdio},\n+    time::{Instant, SystemTime, UNIX_EPOCH},\n+};\n+\n+pub struct Request {\n+    run_script: Option<String>,\n+}\n+\n+/// Consume the hot install marker left in the staged module dir, if any.\n+pub fn take_request(staged_dir: &Path) -> Option<Request> {\n+    let marker = staged_dir.join(defs::HOT_INSTALL_MARKER);\n+    let content = std::fs::read_to_string(&marker).ok()?;\n+    if let Err(e) = remove_file(&marker) {\n+        warn!(\"Failed to remove {}: {e}\", marker.display());\n+    }\n+    let script = content.trim();\n+    Some(Request {\n+        run_script: (!script.is_empty()).then(|| script.to_owned()),\n+    })\n+}\n+\n+/// Resolve the run script to a path relative to the module dir. A missing script is skipped,\n+/// like the metamodule implementations do.\n+fn check_run_script(staged_dir: &Path, script: &str) -> Result<Option<PathBuf>> {\n+    let mut components = Path::new(script).components().peekable();\n+    while components.next_if_eq(&Component::CurDir).is_some() {}\n+    let relative: PathBuf = components.collect();\n+    if relative.as_os_str().is_empty()\n+        || !relative\n+            .components()\n+            .all(|c| matches!(c, Component::Normal(_)))\n+    {\n+        bail!(\"invalid MODULE_HOT_RUN_SCRIPT '{script}'\");\n+    }\n+\n+    let path = staged_dir.join(&relative);\n+    if path.symlink_metadata().is_err() {\n+        println!(\"! MODULE_HOT_RUN_SCRIPT '{script}' not found, skipping it\");\n+        return Ok(None);\n+    }\n+    // Symlinks may only point to files inside the module\n+    let resolved = canonicalize(&path)?;\n+    if !resolved.is_file() || !resolved.starts_with(canonicalize(staged_dir)?) {\n+        bail!(\"MODULE_HOT_RUN_SCRIPT '{script}' is not a file inside the module\");\n+    }\n+    Ok(Some(relative))\n+}\n+\n+fn check(module_id: &str, is_metamodule: bool, request: &Request) -> Result<Option<PathBuf>> {\n+    if is_metamodule {\n+        bail!(\"metamodules are always applied at boot\");\n+    }\n+    if is_safe_mode() {\n+        bail!(\"modules are disabled in safe mode\");\n+    }\n+    let Some(script) = &request.run_script else {\n+        return Ok(None);\n+    };\n+    check_run_script(&Path::new(defs::MODULE_UPDATE_DIR).join(module_id), script)\n+}\n+\n+/// Move the live module dir out of the way. Running processes and existing mounts may still\n+/// reference it, so it is only deleted on the next boot.\n+fn stash(live_dir: &Path, module_id: &str) -> Result<PathBuf> {\n+    ensure_dir_exists(defs::HOT_INSTALL_TRASH_DIR)?;\n+    let nanos = SystemTime::now()\n+        .duration_since(UNIX_EPOCH)\n+        .map(|d| d.as_nanos())\n+        .unwrap_or_default();\n+    let target = Path::new(defs::HOT_INSTALL_TRASH_DIR).join(format!(\"{module_id}.{nanos}\"));\n+    // Never delete the live dir here: on failure the regular update path still needs it\n+    rename(live_dir, &target).with_context(|| format!(\"Failed to move {}\", live_dir.display()))?;\n+    Ok(target)\n+}\n+\n+fn swap(module_id: &str) -> Result<()> {\n+    let staged_dir = Path::new(defs::MODULE_UPDATE_DIR).join(module_id);\n+    let live_dir = Path::new(defs::MODULE_DIR).join(module_id);\n+\n+    let stashed = if live_dir.exists() {\n+        Some(stash(&live_dir, module_id)?)\n+    } else {\n+        None\n+    };\n+\n+    if let Err(e) = rename(&staged_dir, &live_dir) {\n+        // Put the old dir back so the regular update-on-reboot path still works\n+        if let Some(old) = stashed\n+            && let Err(e) = rename(&old, &live_dir)\n+        {\n+            warn!(\"Failed to restore {}: {e}\", live_dir.display());\n+        }\n+        return Err(e).with_context(|| format!(\"Failed to move {}\", staged_dir.display()));\n+    }\n+    Ok(())\n+}\n+\n+/// Try to apply the staged module right away. Returns false if the caller should fall back to\n+/// the regular update-on-reboot path.\n+pub fn apply(module_id: &str, is_metamodule: bool, request: &Request) -> bool {\n+    println!(\"- Hot install requested\");\n+\n+    let run_script = match check(module_id, is_metamodule, request)\n+        .and_then(|script| swap(module_id).map(|()| script))\n+    {\n+        Ok(script) => script,\n+        Err(e) => {\n+            println!(\"- Hot install skipped: {e:#}\");\n+            println!(\"- Reboot to apply the module\");\n+            return false;\n+        }\n+    };\n+    info!(\"Module {module_id} hot installed\");\n+\n+    let live_dir = Path::new(defs::MODULE_DIR).join(module_id);\n+\n+    // Rules are additive, so loading the new ones now is safe; stale ones go away on reboot\n+    let rule_file = live_dir.join(\"sepolicy.rule\");\n+    if rule_file.exists() && sepolicy::apply_file(&rule_file).is_err() {\n+        println!(\"! Failed to apply sepolicy.rule\");\n+    }\n+\n+    if !live_dir.join(\"skip_mount\").exists()\n+        && [\"system\", \"vendor\", \"product\", \"system_ext\", \"odm\"]\n+            .iter()\n+            .any(|partition| live_dir.join(partition).is_dir())\n+    {\n+        println!(\"- Note: partition files are mounted on the next boot\");\n+    }\n+\n+    if let Some(script) = run_script {\n+        // The installer usually runs in the manager's mount namespace; boot scripts run in\n+        // init's, so mounts made by the script must land there too\n+        if let Err(e) = switch_mnt_ns(1) {\n+            warn!(\"Failed to switch to init mount namespace: {e}\");\n+        }\n+        println!(\"- Running {}\", script.display());\n+        let deadline = Instant::now() + defs::HOT_INSTALL_SCRIPT_TIMEOUT;\n+        let result = exec_script_with(\n+            live_dir.join(script),\n+            ScriptWait::Until(deadline),\n+            |command| {\n+                // Output goes to the installer's pipe, which the manager closes once the install\n+                // ends; ignore SIGPIPE so background processes started here keep running\n+                command.stdin(Stdio::null());\n+                unsafe {\n+                    command.pre_exec(|| {\n+                        libc::signal(libc::SIGPIPE, libc::SIG_IGN);\n+                        Ok(())\n+                    });\n+                }\n+            },\n+        );\n+        if let Err(e) = result {\n+            println!(\"! {e:#}\");\n+        }\n+    }\n+\n+    true\n+}\n+\n+/// Drop module dirs replaced by hot installs during the previous boot. The trash is renamed\n+/// first and deleted in the background so a large one does not hold up boot.\n+pub fn clean_trash() {\n+    let trash = Path::new(defs::HOT_INSTALL_TRASH_DIR);\n+    if !trash.exists() {\n+        return;\n+    }\n+    let old = Path::new(defs::WORKING_DIR).join(\"hot_install_trash.old\");\n+    // Left over if the previous background removal did not finish\n+    if old.exists()\n+        && let Err(e) = remove_dir_all(&old)\n+    {\n+        warn!(\"Failed to clean {}: {e}\", old.display());\n+    }\n+    if let Err(e) = rename(trash, &old) {\n+        warn!(\"Failed to move {}: {e}\", trash.display());\n+        return;\n+    }\n+    let spawned = Command::new(assets::BUSYBOX_PATH)\n+        .args([\"rm\", \"-rf\"])\n+        .arg(&old)\n+        .stdin(Stdio::null())\n+        .stdout(Stdio::null())\n+        .stderr(Stdio::null())\n+        .spawn();\n+    if let Err(e) = spawned {\n+        warn!(\"Failed to spawn trash removal: {e}\");\n+        if let Err(e) = remove_dir_all(&old) {\n+            warn!(\"Failed to clean {}: {e}\", old.display());\n+        }\n+    }\n+}"
+    },
+    {
+      "sha": "fd360a803c838e6b9f577edbedb3f401f55f9cb0",
+      "filename": "userspace/ksud/src/init_event.rs",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Finit_event.rs",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Finit_event.rs",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/userspace%2Fksud%2Fsrc%2Finit_event.rs?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -49,6 +49,8 @@ pub fn on_post_fs_data() -> Result<()> {\n \n     assets::ensure_binaries(true).with_context(|| \"Failed to extract bin assets\")?;\n \n+    crate::hot_install::clean_trash();\n+\n     // if we are in safe mode, we should disable all modules\n     if safe_mode {\n         warn!(\"safe mode, skip post-fs-data scripts and disable all modules!\");"
+    },
+    {
+      "sha": "30ef3992fd0817ff222b0bf98c61db2b6f7f23d3",
+      "filename": "userspace/ksud/src/installer.sh",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Finstaller.sh",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Finstaller.sh",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/userspace%2Fksud%2Fsrc%2Finstaller.sh?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -7,6 +7,9 @@\n \n umask 022\n \n+# customize.sh may set MODULE_HOT_INSTALL_REQUEST=true to skip the reboot\n+export KSU_HAS_HOT_INSTALL=true\n+\n ui_print() {\n   if $BOOTMODE; then\n     echo \"$1\"\n@@ -449,6 +452,13 @@ install_module() {\n     rm -rf $NVBASE/modules/$MODID/remove 2>/dev/null\n     rm -rf $NVBASE/modules/$MODID/disable 2>/dev/null\n     cp -af $MODPATH/module.prop $NVBASE/modules/$MODID/module.prop\n+\n+    # Tell ksud to apply the module right away\n+    if [ \"$MODULE_HOT_INSTALL_REQUEST\" = \"true\" ]; then\n+      echo \"$MODULE_HOT_RUN_SCRIPT\" > $MODPATH/.ksu_hot_install\n+    else\n+      rm -f $MODPATH/.ksu_hot_install\n+    fi\n   fi\n \n   # Remove stuff that doesn't belong to modules and clean up any empty directories"
+    },
+    {
+      "sha": "92ad73fd7062b2de8c4e58fbd065d01a852c554f",
+      "filename": "userspace/ksud/src/late_load.rs",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Flate_load.rs",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Flate_load.rs",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/userspace%2Fksud%2Fsrc%2Flate_load.rs?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -81,6 +81,8 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res\n \n     utils::install(None, None).context(\"Failed to install ksud\")?;\n \n+    crate::hot_install::clean_trash();\n+\n     // 5. Handle module updates\n     if let Err(e) = handle_updated_modules() {\n         warn!(\"handle updated modules failed: {e}\");"
+    },
+    {
+      "sha": "9605f1a2cebf1042b0a152a6dc2f7c597455cb7b",
+      "filename": "userspace/ksud/src/main.rs",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Fmain.rs",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Fmain.rs",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/userspace%2Fksud%2Fsrc%2Fmain.rs?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -25,6 +25,8 @@ mod defs;\n mod feature;\n mod feature_id;\n #[cfg(target_os = \"android\")]\n+mod hot_install;\n+#[cfg(target_os = \"android\")]\n mod init_event;\n #[cfg(target_os = \"android\")]\n mod ksucalls;"
+    },
+    {
+      "sha": "1d75e83519440c37f5b7934c97d236a8c51467fe",
+      "filename": "userspace/ksud/src/module.rs",
+      "status": "modified",
+      "additions": 23,
+      "deletions": 1,
+      "changes": 24,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Fmodule.rs",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/userspace%2Fksud%2Fsrc%2Fmodule.rs",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/userspace%2Fksud%2Fsrc%2Fmodule.rs?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -1,7 +1,7 @@\n #[allow(clippy::wildcard_imports)]\n use crate::utils::*;\n use crate::{\n-    assets, defs, ksucalls, metamodule,\n+    assets, defs, hot_install, ksucalls, metamodule,\n     restorecon::{restore_syscon, setsyscon},\n     sepolicy,\n };\n@@ -271,6 +271,15 @@ impl Drop for SigchldBlock {\n }\n \n pub fn exec_script<T: AsRef<Path>>(path: T, wait: ScriptWait) -> Result<()> {\n+    exec_script_with(path, wait, |_| {})\n+}\n+\n+/// Like `exec_script`, letting the caller adjust the command before it is spawned.\n+pub fn exec_script_with<T: AsRef<Path>>(\n+    path: T,\n+    wait: ScriptWait,\n+    configure: impl FnOnce(&mut Command),\n+) -> Result<()> {\n     info!(\"exec {}\", path.as_ref().display());\n \n     let is_module_script = path.as_ref().starts_with(defs::MODULE_DIR);\n@@ -334,6 +343,7 @@ pub fn exec_script<T: AsRef<Path>>(path: T, wait: ScriptWait) -> Result<()> {\n         .arg(\"sh\")\n         .arg(path.as_ref())\n         .envs(get_common_script_envs(validated_module_id));\n+    configure(&mut command);\n \n     let result = match wait {\n         ScriptWait::NoWait => command.spawn().map(|_| ()),\n@@ -737,6 +747,8 @@ fn install_module_to_system(zip: &str) -> Result<()> {\n     let file = File::open(zip)?;\n     let mut archive = zip::ZipArchive::new(file)?;\n     archive.extract(&updated_dir)?;\n+    // Only installer.sh may request a hot install, not a file shipped in the zip\n+    std::fs::remove_file(updated_dir.join(defs::HOT_INSTALL_MARKER)).ok();\n \n     // Set permission and selinux context for $MOD/system\n     let module_system_dir = updated_dir.join(\"system\");\n@@ -749,7 +761,17 @@ fn install_module_to_system(zip: &str) -> Result<()> {\n     println!(\"- Running module installer\");\n     exec_install_script(zip, is_metamodule, module_id)?;\n \n+    if let Some(request) = hot_install::take_request(&updated_dir)\n+        && hot_install::apply(module_id, is_metamodule, &request)\n+    {\n+        println!(\"- Module installed successfully, no reboot required!\");\n+        info!(\"Module {module_id} installed successfully!\");\n+        return Ok(());\n+    }\n+\n     let module_dir = Path::new(MODULE_DIR).join(module_id);\n+    // A metamodule doing its own hot install may have moved the marker into the live dir\n+    std::fs::remove_file(module_dir.join(defs::HOT_INSTALL_MARKER)).ok();\n     ensure_dir_exists(&module_dir)?;\n     copy(\n         updated_dir.join(\"module.prop\"),"
+    },
+    {
+      "sha": "50148bb522674d44e76e4e31a35c1b926b8df674",
+      "filename": "website/docs/guide/metamodule.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/website%2Fdocs%2Fguide%2Fmetamodule.md",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/website%2Fdocs%2Fguide%2Fmetamodule.md",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/website%2Fdocs%2Fguide%2Fmetamodule.md?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -236,6 +236,8 @@ This script inherits all variables and functions from the built-in `install.sh`:\n \n **Note**: This script is **NOT** called when installing the metamodule itself.\n \n+**Hot install**: KernelSU applies [hot install](module.md#hot-install) requests itself after `metainstall.sh` returns. If your metamodule implements its own hot install, skip it when `KSU_HAS_HOT_INSTALL` is `true`.\n+\n #### 3. metauninstall.sh - Cleanup Hook\n \n **Purpose**: Clean up resources when regular modules are uninstalled."
+    },
+    {
+      "sha": "f9423f146f3a8b19a04c8f3bc2f9e6c8ae032f5f",
+      "filename": "website/docs/guide/module.md",
+      "status": "modified",
+      "additions": 38,
+      "deletions": 0,
+      "changes": 38,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/website%2Fdocs%2Fguide%2Fmodule.md",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/website%2Fdocs%2Fguide%2Fmodule.md",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/website%2Fdocs%2Fguide%2Fmodule.md?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -309,6 +309,7 @@ The `customize.sh` script runs in KernelSU's BusyBox `ash` shell with Standalone\n - `KSU_UAPI_VER` (int): the UAPI version of KernelSU userspace (ksud) (e.g., `2`). This version is incremented when there are breaking changes in the kernel driver, and can be used by modules to check compatibility.\n - `KSU_RUNTIME_MODE` (string): the current KernelSU runtime mode. Possible values are `built-in` (a.k.a. GKI mode, compiled into the kernel), `lkm` (loaded as a kernel module at boot), or `late-load` (loaded as a kernel module after boot).\n - `KSU_LATE_LOAD` (int?): if KernelSU is late-loaded after boot, this variable is set to `1`; otherwise it is not set.\n+- `KSU_HAS_HOT_INSTALL` (bool): `true` if the installer supports [hot install](#hot-install).\n \n ::: warning\n In KernelSU, `MAGISK_VER_CODE` is always `25200`, and `MAGISK_VER` is always `v25.2`. Please don't use these two variables to determine whether KernelSU is running or not.\n@@ -340,6 +341,43 @@ set_perm_recursive <directory> <owner> <group> <dirpermission> <filepermission>\n        set_perm dir owner group dirpermission context\n ```\n \n+### Hot install {#hot-install}\n+\n+By default, a newly installed or updated module is staged in `/data/adb/modules_update` and only takes effect after a reboot. If your module does not depend on anything that only happens at boot, `customize.sh` can ask KernelSU to apply it right away:\n+\n+```sh\n+# customize.sh\n+export MODULE_HOT_INSTALL_REQUEST=true\n+# Optional: a script in your module to run once the new version is live\n+export MODULE_HOT_RUN_SCRIPT=hotinstall.sh\n+```\n+\n+The request is evaluated at install time, so the module decides whether a reboot is needed, for example by only requesting a hot install when the new version does not change its `system` files.\n+\n+Once the installer (including `customize.sh` and a metamodule's `metainstall.sh`) finishes successfully, KernelSU:\n+\n+1. Replaces `/data/adb/modules/<id>` with the new version. The old directory is moved aside and only deleted on the next boot, so processes and mounts still using the old version keep working until then.\n+2. Loads the module's `sepolicy.rule`. Rules are only ever added, so rules dropped by the new version stay active until the next reboot.\n+3. Runs `MODULE_HOT_RUN_SCRIPT`, a path relative to the module directory, the same way as boot scripts: in the global mount namespace, with the script's directory as the working directory. Its output is shown in the installer, stdin is `/dev/null` and `SIGPIPE` is ignored, so background processes are not killed when the installer goes away. The installer waits up to 30 seconds for it; start long-running services in the background. If the script does not exist it is skipped.\n+4. Leaves no `update` flag behind, so the manager does not ask for a reboot.\n+\n+The module stays hot installed even if loading `sepolicy.rule` fails or the script fails or times out; check the installer output.\n+\n+Like any install, this enables the module even if the previous version was disabled.\n+\n+Effective immediately: the module files themselves, WebUI, `action.sh` and the information in `module.prop`.\n+\n+Only applied on the next boot: files under `system` and the other partition directories (mounted by the metamodule), `system.prop`, `initrc`, and the `post-fs-data.sh`, `post-mount.sh`, `service.sh` and `boot-completed.sh` stages. They are **not** run during a hot install, but keep running on every boot as usual. If you need their effect now, do it in `MODULE_HOT_RUN_SCRIPT`, e.g. by starting your service or calling `resetprop`.\n+\n+The old version is not stopped for you, and `uninstall.sh` is not run on updates. If your module runs a daemon, `MODULE_HOT_RUN_SCRIPT` should stop the old instance before starting the new one.\n+\n+KernelSU falls back to applying the module on the next reboot, and prints the reason, when:\n+\n+- The module being installed is a metamodule.\n+- The device is in safe mode.\n+- `MODULE_HOT_RUN_SCRIPT` is not a relative path to a file inside the module (symlinks pointing outside the module are rejected).\n+- The module directory cannot be replaced.\n+\n ## Boot scripts\n \n In KernelSU, scripts are divided into two types based on their running mode: post-fs-data mode and late_start service mode."
+    },
+    {
+      "sha": "b33868c452471cbb638345989679d3c42a45e39f",
+      "filename": "website/docs/zh_CN/guide/metamodule.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/website%2Fdocs%2Fzh_CN%2Fguide%2Fmetamodule.md",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/website%2Fdocs%2Fzh_CN%2Fguide%2Fmetamodule.md",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/website%2Fdocs%2Fzh_CN%2Fguide%2Fmetamodule.md?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -233,6 +233,8 @@ done\n \n **注意**: 安装元模块本身时**不会**调用此脚本。\n \n+**热安装**: `metainstall.sh` 返回后，KernelSU 会自行处理[热安装](module.md#hot-install)请求。如果你的元模块自己实现了热安装，请在 `KSU_HAS_HOT_INSTALL` 为 `true` 时跳过。\n+\n #### 3. metauninstall.sh - 清理钩子\n \n **目的**: 卸载常规模块时清理资源。"
+    },
+    {
+      "sha": "f97a21c197fc0500e8845c66c1080329c1bb244a",
+      "filename": "website/docs/zh_CN/guide/module.md",
+      "status": "modified",
+      "additions": 38,
+      "deletions": 0,
+      "changes": 38,
+      "blob_url": "https://github.com/tiann/KernelSU/blob/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/website%2Fdocs%2Fzh_CN%2Fguide%2Fmodule.md",
+      "raw_url": "https://github.com/tiann/KernelSU/raw/200818cabf8ff8ba857dee068c5fae5ae63ae6aa/website%2Fdocs%2Fzh_CN%2Fguide%2Fmodule.md",
+      "contents_url": "https://api.github.com/repos/tiann/KernelSU/contents/website%2Fdocs%2Fzh_CN%2Fguide%2Fmodule.md?ref=200818cabf8ff8ba857dee068c5fae5ae63ae6aa",
+      "patch": "@@ -312,6 +312,7 @@ KernelSU 模块不支持在 Recovery 中安装！！\n - `KSU_UAPI_VER` (int): KernelSU 用户空间 (ksud) 的 UAPI 版本号 (如：`2`)。当内核驱动发生破坏性更改时此版本号会递增，模块可据此判断兼容性。\n - `KSU_RUNTIME_MODE` (string): KernelSU 当前的运行模式。可能的值为 `built-in`（即 GKI 模式，编译进内核）、`lkm`（开机时作为内核模块加载）或 `late-load`（开机后作为内核模块加载）。\n - `KSU_LATE_LOAD` (int?): 如果 KernelSU 是在开机后延迟加载的，此变量的值为 `1`，否则不设置此变量。\n+- `KSU_HAS_HOT_INSTALL` (bool): 安装程序支持[热安装](#hot-install)时为 `true`。\n \n ::: warning\n `MAGISK_VER_CODE` 在 KernelSU 中永远为 `25200`，`MAGISK_VER` 则为 `v25.2`，请不要通过这两个变量来判断是否是 KernelSU！\n@@ -343,6 +344,43 @@ set_perm_recursive <directory> <owner> <group> <dirpermission> <filepermission>\n        set_perm dir owner group dirpermission context\n ```\n \n+### 热安装 {#hot-install}\n+\n+默认情况下，新安装或更新的模块会被放在 `/data/adb/modules_update` 中，重启后才会生效。如果你的模块不依赖只在开机时才会进行的操作，可以在 `customize.sh` 中请求 KernelSU 立即应用：\n+\n+```sh\n+# customize.sh\n+export MODULE_HOT_INSTALL_REQUEST=true\n+# 可选：新版本生效后要执行的模块内脚本\n+export MODULE_HOT_RUN_SCRIPT=hotinstall.sh\n+```\n+\n+这个请求在安装时判断，因此由模块自己决定是否需要重启，例如只在新版本没有改动 `system` 下的文件时才请求热安装。\n+\n+安装脚本（包括 `customize.sh` 和元模块的 `metainstall.sh`）成功结束后，KernelSU 会：\n+\n+1. 用新版本替换 `/data/adb/modules/<id>`。旧目录会被移走，下次开机时才删除，因此仍在使用旧版本的进程和挂载在此之前可以继续工作。\n+2. 加载模块的 `sepolicy.rule`。规则只会增加，新版本删掉的规则在重启前仍然有效。\n+3. 执行 `MODULE_HOT_RUN_SCRIPT`（相对于模块目录的路径），方式与启动脚本相同：运行在全局 mount 命名空间中，工作目录为脚本所在目录。脚本输出会显示在安装界面中，stdin 为 `/dev/null`，并忽略 `SIGPIPE`，因此安装程序退出后后台进程不会被杀掉。安装程序最多等待 30 秒，长期运行的服务请放到后台启动。脚本不存在时会跳过。\n+4. 不留下 `update` 标记，管理器不会提示重启。\n+\n+即使 `sepolicy.rule` 加载失败、脚本执行失败或超时，模块仍视为热安装成功，请留意安装输出。\n+\n+和普通安装一样，即使旧版本处于禁用状态，安装后模块也会被启用。\n+\n+立即生效：模块文件本身、WebUI、`action.sh` 以及 `module.prop` 中的信息。\n+\n+下次开机才生效：`system` 及其他分区目录下的文件（由元模块挂载）、`system.prop`、`initrc`，以及 `post-fs-data.sh`、`post-mount.sh`、`service.sh`、`boot-completed.sh` 这几个阶段。热安装时**不会**执行它们，但之后每次开机仍会照常执行。如果需要它们立即生效，请在 `MODULE_HOT_RUN_SCRIPT` 中处理，例如启动你的服务或调用 `resetprop`。\n+\n+KernelSU 不会替你停止旧版本，更新时也不会执行 `uninstall.sh`。如果你的模块运行了守护进程，`MODULE_HOT_RUN_SCRIPT` 应先停止旧实例再启动新实例。\n+\n+以下情况 KernelSU 会回退为重启后生效，并打印原因：\n+\n+- 正在安装的是元模块。\n+- 设备处于安全模式。\n+- `MODULE_HOT_RUN_SCRIPT` 不是指向模块内文件的相对路径（指向模块外的符号链接会被拒绝）。\n+- 无法替换模块目录。\n+\n ## 启动脚本 {#boot-scripts}\n \n 在 KernelSU 中，根据脚本运行模式的不同分为两种：post-fs-data 模式和 late_start 服务模式。"
+    }
+  ]
+}

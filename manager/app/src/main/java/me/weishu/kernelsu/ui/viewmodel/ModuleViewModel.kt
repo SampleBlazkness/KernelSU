@@ -478,6 +478,27 @@ class ModuleViewModel(
         }
     }
 
+    fun enableAllModules() {
+        viewModelScope.launch {
+            val res = ksuApp.resources
+            val targets = uiState.value.modules.filter { !it.enabled && !it.remove }
+            if (targets.isEmpty()) {
+                emitEffect(ModuleEffect.SnackBar(res.getString(R.string.module_enable_all_empty)))
+                return@launch
+            }
+            val failed = withContext(Dispatchers.IO) {
+                targets.count { !toggleModuleUtil(it.id, true) }
+            }
+            fetchModuleList(updateCheck = UpdateCheck.Await, resort = false)
+            val message = if (failed == 0) {
+                res.getString(R.string.module_enable_all_success).format(targets.size)
+            } else {
+                res.getString(R.string.module_enable_all_failed).format(failed)
+            }
+            emitEffect(ModuleEffect.SnackBar(message))
+        }
+    }
+
     fun uninstallModule(module: Module) {
         dismissConfirmRequest()
         viewModelScope.launch {
