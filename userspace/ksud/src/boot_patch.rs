@@ -501,6 +501,11 @@ pub struct BootPatchArgs {
     #[arg(long, default_value = "false")]
     no_install: bool,
 
+    /// Write the safe-mode marker into the ramdisk. Without this flag the
+    /// marker left behind by previous patches is removed.
+    #[arg(long, default_value = "false")]
+    safe_mode: bool,
+
     #[cfg(not(target_os = "android"))]
     #[arg(long, default_value = "aarch64")]
     arch: String,
@@ -639,6 +644,7 @@ pub fn patch(args: BootPatchArgs) -> Result<()> {
             enable_adbd,
             adb_debug_prop,
             no_install,
+            safe_mode,
             #[cfg(target_os = "android")]
             ota,
             #[cfg(target_os = "android")]
@@ -814,6 +820,17 @@ pub fn patch(args: BootPatchArgs) -> Result<()> {
             };
 
         if !no_install {
+            if safe_mode {
+                println!("- Adding safe-mode marker");
+                cpio.add(
+                    "ksu_safe_mode",
+                    CpioEntry::regular(0o644, Box::new(Vec::<u8>::new())),
+                )?;
+            } else if cpio.exists("ksu_safe_mode") {
+                println!("- Removing safe-mode marker");
+                cpio.rm("ksu_safe_mode", false);
+            }
+
             ensure!(
                 !cpio.is_magisk_patched(),
                 "Cannot work with Magisk patched image"
