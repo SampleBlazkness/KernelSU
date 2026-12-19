@@ -153,6 +153,12 @@ pub fn is_safe_mode() -> bool {
         .is_some_and(|prop| prop == "1")
         || getprop("ro.sys.safemode")
             .as_ref()
+            .is_some_and(|prop| prop == "1")
+        // Baked into init_boot/boot as `androidboot.ksu.safe_mode=1`: a rescue
+        // image that always skips modules without touching Android's own safe
+        // mode. Nothing else reads this property.
+        || getprop("ro.boot.ksu.safe_mode")
+            .as_ref()
             .is_some_and(|prop| prop == "1");
     log::info!("safemode: {safemode}");
     if safemode {
